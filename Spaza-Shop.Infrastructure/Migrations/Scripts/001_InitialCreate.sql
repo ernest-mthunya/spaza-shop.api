@@ -1,0 +1,55 @@
+CREATE TABLE IF NOT EXISTS "Users" (
+    "Id" UUID PRIMARY KEY,
+    "Email" VARCHAR(255) NOT NULL UNIQUE,
+    "PhoneNumber" VARCHAR(50) NOT NULL,
+    "PasswordHash" TEXT NOT NULL,
+    "FirstName" VARCHAR(100) NOT NULL,
+    "LastName" VARCHAR(100) NOT NULL,
+    "IsActive" BOOLEAN NOT NULL DEFAULT TRUE,
+    "CreatedAt" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS "Shops" (
+    "Id" UUID PRIMARY KEY,
+    "OwnerId" UUID NOT NULL REFERENCES "Users"("Id") ON DELETE CASCADE,
+    "Name" VARCHAR(200) NOT NULL,
+    "RegistrationNumber" VARCHAR(100),
+    "PhoneNumber" VARCHAR(50),
+    "Address" TEXT,
+    "City" VARCHAR(100),
+    "Province" VARCHAR(100),
+    "IsActive" BOOLEAN NOT NULL DEFAULT TRUE,
+    "CreatedAt" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS "Products" (
+    "Id" UUID PRIMARY KEY,
+    "Name" VARCHAR(200) NOT NULL,
+    "Brand" VARCHAR(100),
+    "Variant" VARCHAR(100),
+    "PackageSize" NUMERIC(18,2),
+    "PackageUnit" VARCHAR(20),
+    "BaseUnit" VARCHAR(50),
+    "IsActive" BOOLEAN NOT NULL DEFAULT TRUE,
+    "CreatedAt" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS "ProductBarcodes" (
+    "Id" UUID PRIMARY KEY,
+    "Barcode" VARCHAR(100) NOT NULL,
+    "ProductId" UUID NOT NULL REFERENCES "Products"("Id") ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS "ShopProducts" (
+    "Id" UUID PRIMARY KEY,
+    "ShopId" UUID NOT NULL REFERENCES "Shops"("Id") ON DELETE CASCADE,
+    "ProductId" UUID NOT NULL REFERENCES "Products"("Id") ON DELETE RESTRICT,
+    "CostPrice" NUMERIC(18,2) NOT NULL,
+    "SellingPrice" NUMERIC(18,2) NOT NULL,
+    "ReorderLevel" NUMERIC(18,2) NOT NULL,
+    "TrackExpiry" BOOLEAN NOT NULL,
+    "IsQuickProduct" BOOLEAN NOT NULL,
+    "IsActive" BOOLEAN NOT NULL DEFAULT TRUE,
+    "CreatedAt" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    CONSTRAINT "UQ_Shop_Product" UNIQUE ("ShopId", "ProductId")
+);

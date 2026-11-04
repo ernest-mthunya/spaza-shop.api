@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Spaza-Shop.Domain\Spaza-Shop.Domain.csproj" />
+    <ProjectReference Include="..\Spaza-Shop.Infrastructure\Spaza-Shop.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

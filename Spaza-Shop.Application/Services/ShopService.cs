@@ -32,8 +32,8 @@ namespace Spaza_Shop.Application.Services
                 Id = Guid.NewGuid(),
                 Name = request.Name,
                 RegistrationNumber = request.RegistrationNumber,
-                PhoneNumber = request.PhoneNumber,
-                Email = request.Email,
+               // PhoneNumber = request.PhoneNumber,
+                //Email = request.Email,
                 Address = request.Address,
                 City = request.City,
                 Province = request.Province

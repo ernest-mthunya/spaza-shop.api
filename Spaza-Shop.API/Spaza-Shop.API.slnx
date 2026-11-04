@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../Spaza-Shop.Application/Spaza-Shop.Application.csproj" Id="2fc785c7-e987-457b-bd89-bc6e0f85e5e0" />
+  <Project Path="../Spaza-Shop.Domain/Spaza-Shop.Domain.csproj" Id="8eded375-a4a6-4d28-9f82-2249b13c1e25" />
+  <Project Path="../Spaza-Shop.Infrastructure/Spaza-Shop.Infrastructure.csproj" Id="64588d75-59af-4096-a7a5-4776f277ee7e" />
+  <Project Path="Spaza-Shop.API.csproj" />
+</Solution>

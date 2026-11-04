@@ -1,4 +1,5 @@
 ﻿using Spaza_Shop.Domain.Product;
+using Spaza_Shop.Domain.Users;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -36,12 +37,6 @@ namespace Spaza_Shop.Domain.Shops
         public string? PhoneNumber { get; set; }
 
         /// <summary>
-        /// Gets or sets the shop's contact email address.
-        /// This field is optional.
-        /// </summary>
-        public string? Email { get; set; }
-
-        /// <summary>
         /// Gets or sets the physical street address of the shop.
         /// </summary>
         public string? Address { get; set; }
@@ -72,6 +67,10 @@ namespace Spaza_Shop.Domain.Shops
         /// Gets or sets the products registered by this shop.
         /// Each entry contains shop-specific pricing and inventory settings.
         /// </summary>
+        public Guid OwnerId { get; set; }
+
+        public UserEntity Owner { get; set; } = null!;
+
         public ICollection<ShopProductEntity> ShopProducts { get; set; }
             = new List<ShopProductEntity>();
     }

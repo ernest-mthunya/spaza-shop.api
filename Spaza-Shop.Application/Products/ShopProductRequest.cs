@@ -33,7 +33,6 @@ namespace Spaza_Shop.Application.Products
        bool TrackExpiry,
        bool IsQuickProduct
     );
+
+    public record ShopProductResponse(Guid Id);
 }
-
-
-public record ShopProductResponse(Guid Id);

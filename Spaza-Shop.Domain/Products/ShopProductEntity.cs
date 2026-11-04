@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Spaza_Shop.Domain.Shops;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -21,6 +22,8 @@ namespace Spaza_Shop.Domain.Product
         /// Used to separate product information between shops.
         /// </summary>
         public Guid ShopId { get; set; }
+
+        public ShopEntity Shop { get; set; } = null!;
 
         /// <summary>
         /// Gets or sets the identifier of the global catalogue product.

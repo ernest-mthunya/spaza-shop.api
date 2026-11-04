@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Spaza_Shop.Domain.Users
 {
@@ -18,7 +19,14 @@ namespace Spaza_Shop.Domain.Users
         /// <summary>
         /// Gets or sets the user's email address (used for login and communication).
         /// </summary>
+
         public required string Email { get; set; }
+
+
+        /// <summary>
+        /// Gets or sets the user's phone number.
+        /// </summary>
+        public required string PhoneNumber { get; set; }
 
         /// <summary>
         /// Gets or sets the securely hashed password.

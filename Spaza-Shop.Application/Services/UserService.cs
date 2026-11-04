@@ -50,6 +50,7 @@ namespace Spaza_Shop.Application.Services
             {
                 Id = Guid.NewGuid(),
                 Email = request.Email,
+                PhoneNumber = request.PhoneNumber,
                 PasswordHash = passwordHash,
                 FirstName = request.FirstName,
                 LastName = request.LastName

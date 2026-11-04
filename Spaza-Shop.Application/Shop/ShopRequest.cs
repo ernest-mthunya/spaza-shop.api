@@ -10,8 +10,6 @@ namespace Spaza_Shop.Application.Shop
     public record ShopRequest(
         string Name,
         string? RegistrationNumber,
-        string? PhoneNumber,
-        string? Email,
         string? Address,
         string? City,
         string? Province

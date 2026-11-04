@@ -8,6 +8,7 @@ namespace Spaza_Shop.Application.Users
         string Email,
         string Password,
         string FirstName,
+        string PhoneNumber,
         string LastName
     );
 

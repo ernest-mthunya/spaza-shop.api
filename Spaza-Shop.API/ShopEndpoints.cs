@@ -1,6 +1,10 @@
-﻿using Spaza_Shop.Application.Common;
+﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
 using Spaza_Shop.Application.Services;
 using Spaza_Shop.Application.Shop;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Spaza_Shop.API
 {
@@ -26,18 +30,7 @@ namespace Spaza_Shop.API
         {
             var result = await shopService.CreateShopAsync(request, cancellationToken);
 
-            if (!result.IsSuccess)
-            {
-                return result.ErrorType switch
-                {
-                    ErrorType.Validation => Results.BadRequest(new { error = result.ErrorMessage }),
-                    ErrorType.NotFound => Results.NotFound(new { error = result.ErrorMessage }),
-                    ErrorType.Conflict => Results.Conflict(new { error = result.ErrorMessage }),
-                    _ => Results.StatusCode(500)
-                };
-            }
-
-            return Results.Created($"/api/shops/{result.Value?.Id}", result.Value);
+            return result.ToHttpResult(val => Results.Created($"/api/shops/{val?.Id}", val));
         }
     }
 }

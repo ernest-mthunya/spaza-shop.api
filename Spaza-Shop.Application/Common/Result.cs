@@ -10,7 +10,8 @@ namespace Spaza_Shop.Application.Common
         Validation = 1,
         NotFound = 2,
         Conflict = 3,
-        Failure = 4
+        Failure = 4,
+        Unauthorized = 5
     }
 
     public record Result<T>(
@@ -24,6 +25,9 @@ namespace Spaza_Shop.Application.Common
 
         public static Result<T> Failure(string error) =>
             new(false, default, ErrorType.Failure, error);
+
+        public static Result<T> Unauthorized(string error) =>
+            new(false, default, ErrorType.Unauthorized, error);
 
         public static Result<T> BadRequest(string error) =>
             new(false, default, ErrorType.Validation, error);
